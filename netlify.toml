@@ -1,0 +1,3 @@
+# Iqama Check static site — main website: https://iqamachecksa.com/
+[build]
+  publish = "."
