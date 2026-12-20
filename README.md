@@ -1,7 +1,7 @@
 # Iqama Check — IqamaCheckSA
 
-**Live site: [https://iqamacheck.github.io/iqamachecksa/](https://iqamacheck.github.io/iqamachecksa/)**
 **Website: [https://iqamachecksa.com/](https://iqamachecksa.com/)**
+**Static mirror: [https://iqamacheck.github.io/iqamachecksa/](https://iqamacheck.github.io/iqamachecksa/)**
 
 Iqama Check is a free guide and tool hub for Saudi Arabia residents and
 employers who need to check iqama status, expiry date, and validity.
