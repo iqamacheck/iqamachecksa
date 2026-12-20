@@ -4,6 +4,7 @@
 **Static mirror: [https://iqamacheck.github.io/iqamachecksa/](https://iqamacheck.github.io/iqamachecksa/)**
 **Netlify mirror: [https://iqamachecksa.netlify.app/](https://iqamachecksa.netlify.app/)**
 **Framer mirror: [https://iqamachecksa.framer.website/](https://iqamachecksa.framer.website/)**
+**Codeberg mirror: [https://iqama-number-check.codeberg.page/](https://iqama-number-check.codeberg.page/)**
 
 Iqama Check is a free guide and tool hub for Saudi Arabia residents and
 employers who need to check iqama status, expiry date, and validity.
