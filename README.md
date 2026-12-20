@@ -1,2 +1,36 @@
-# iqamachecksa
-Iqama Check — check iqama status, expiry &amp; validity in Saudi Arabia | https://iqamachecksa.com/
+# Iqama Check — IqamaCheckSA
+
+**Website: [https://iqamachecksa.com/](https://iqamachecksa.com/)**
+
+Iqama Check is a free guide and tool hub for Saudi Arabia residents and
+employers who need to check iqama status, expiry date, and validity.
+
+Main keyword: **iqama check**
+
+## What the website covers
+
+- **Iqama expiry checker** — Hijri/Gregorian expiry dates, days remaining,
+  and the renewal window
+- **Iqama number check** — number format and checksum validation, with the
+  official steps to follow next
+- **Border number to iqama** — how to find your iqama number from your
+  border number through official HRSD steps
+- **Employer check (Muqeem)** — how employers check staff iqama status
+- **Red / Green (Nitaqat) decoder** — what your company's band means
+
+## Official sources
+
+IqamaCheckSA is an independent guide website. It validates number format,
+checksum, and dates in the browser and directs users to the official
+portals for live status:
+
+- Absher — https://www.absher.sa/
+- Muqeem — https://muqeem.sa/
+- HRSD — https://www.hrsd.gov.sa/
+
+It does not claim live access to government databases.
+
+## Repository
+
+This repository holds the website's tool code and content files for
+[iqamachecksa.com](https://iqamachecksa.com/).
