@@ -34,3 +34,9 @@ It does not claim live access to government databases.
 
 This repository holds the website's tool code and content files for
 [iqamachecksa.com](https://iqamachecksa.com/).
+
+- `iqama-check-tool.html` — the bilingual (English/Arabic) Iqama Check
+  tool: expiry checker, iqama number checksum, border-number guide,
+  employer (Muqeem) flow, and Red/Green decoder. Client-side only; it
+  validates format and dates in the browser and links to official
+  Absher, Muqeem, and HRSD pages for live status.

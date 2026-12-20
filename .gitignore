@@ -1,0 +1,17 @@
+# WordPress / hosting secrets — never commit
+wp-config.php
+.env
+*.env
+.env.*
+credentials*
+*secret*
+*.pem
+*.key
+
+# Backups and uploads
+*.zip
+*.tar.gz
+*.sql
+wp-content/uploads/
+wp-content/cache/
+wp-content/backup*/

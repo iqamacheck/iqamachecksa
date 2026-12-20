@@ -1,0 +1,952 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Check iqama expiry, status and validity online in Saudi Arabia. Free iqama expiry calculator (Hijri/Gregorian), iqama number and border number format check, with official Absher, Muqeem and HRSD steps." />
+    <link rel="icon" href="data:," />
+    <title>Iqama Check Online (2026): Check Iqama Status, Expiry &amp; Validity in Saudi Arabia</title>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Iqama Check Online — Expiry, Status & Validity Checker",
+      "url": "https://iqamachecksa.com/",
+      "applicationCategory": "UtilityApplication",
+      "operatingSystem": "Any (web browser)",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "SAR" },
+      "description": "Free iqama check tool for Saudi Arabia: Hijri/Gregorian iqama expiry calculator with days remaining, iqama and border number format validation, employer Nitaqat red/green band decoder, and step-by-step official Absher, Muqeem and HRSD check routes. Runs in the browser; no data is stored or sent.",
+      "inLanguage": ["en", "ar"],
+      "featureList": [
+        "Iqama expiry date checker (Hijri and Gregorian)",
+        "Days remaining and renewal deadline calculator",
+        "Iqama number format and check-digit validation",
+        "Border number to iqama number guidance",
+        "Nitaqat red/green status decoder",
+        "Employer staff iqama check steps for Muqeem"
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I check my iqama expiry date?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Log in to Absher (app or absher.sa), open E-Services, then Employee Inquiries, then Public Query Resident ID Expiry, and enter your iqama number with the visual code. Absher shows whether the iqama is active or expired and its expiry date. The expiry date printed on the iqama card is in Hijri (Umm al-Qura); the free tool on this page converts it to Gregorian and counts the days remaining."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I check my iqama status without Absher?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The HRSD Non-Saudi Employee Inquiry shows your employer, work status (including any absent-from-work/huroob report) and your employer's Nitaqat band with no login. The HRSD individual inquiry can show your expiry date using your iqama or border number, date of birth and an OTP sent to your registered Saudi mobile. Your employer can also confirm expiry through Muqeem."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I find my iqama number from my border number?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use the HRSD inquiry with your 10-digit border number. If your employer has issued your iqama, your iqama number and status appear. If nothing appears, your residency has not been processed yet — contact your employer. You can find a lost border number through Absher's public Query Border Number service using your visa number and visa issue date."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does iqama red or green status mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Red and green usually describe your employer's Nitaqat (Saudization) band, not your iqama card. Platinum and the green bands allow work-permit renewals; Low Green suspends new visas and profession changes; Red suspends work-permit issuance and renewal, visas, profession changes and transfers. Check the band free on the HRSD Non-Saudi Employee Inquiry, next to the establishment evaluation field."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does \"Absent from Work\" mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It means your employer has filed a huroob (absent-from-work) report against you. Check the details on HRSD and Absher, and resolve it with your employer or through the official labour channels as soon as possible, because it blocks iqama services."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How early can an iqama be renewed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Start preparing about 90 days before the Hijri expiry date and renew well before the deadline: Jawazat asks residents to renew at least three days before expiry. Valid CHI health insurance covering the new period is required before renewal, and the work permit is renewed first on Qiwa. Late renewal is fined SAR 500 the first time and SAR 1,000 the second time (Jawazat, February 2020) — confirm the current amount on Absher or Muqeem."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is IqamaCheckSA an official website?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. IqamaCheckSA is an unofficial guide and is not affiliated with the Saudi government. This tool checks number format and dates in your browser and does not connect to government databases. Official iqama status is available only on Absher, Muqeem and HRSD."
+          }
+        }
+      ]
+    }
+    </script>
+    <style>
+      :root {
+        --page-bg: #f4f7f5;
+        --page-ink: #17251c;
+        --page-muted: #4c5f53;
+        --page-card: #ffffff;
+        --page-border: #dce5ec;
+        --green: #006c35;
+        --green-dark: #00552a;
+        --accent-soft: #e6f2ea;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --page-bg: #0d1510;
+          --page-ink: #e8f0ea;
+          --page-muted: #a9bcb0;
+          --page-card: #16211a;
+          --page-border: #2b3d32;
+          --green: #3cb371;
+          --green-dark: #7fd6a4;
+          --accent-soft: #1d2f24;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--page-bg);
+        color: var(--page-ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans Arabic", sans-serif;
+        line-height: 1.65;
+        font-size: 17px;
+      }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 28px 18px 56px; }
+      h1 { font-size: clamp(1.65rem, 4.5vw, 2.35rem); line-height: 1.25; margin: 6px 0 14px; letter-spacing: -0.01em; }
+      h2 { font-size: clamp(1.3rem, 3.4vw, 1.6rem); line-height: 1.3; margin: 42px 0 12px; color: var(--green-dark); }
+      h3 { font-size: 1.13rem; line-height: 1.35; margin: 26px 0 8px; }
+      p { margin: 0 0 12px; }
+      .intro { font-size: 1.05rem; }
+      .meta-line {
+        color: var(--page-muted); font-size: 0.92rem; margin: 14px 0 22px;
+        padding-bottom: 16px; border-bottom: 1px solid var(--page-border);
+      }
+      .content-card {
+        background: var(--page-card); border: 1px solid var(--page-border);
+        border-radius: 14px; padding: 20px 22px; margin: 14px 0;
+      }
+      .content-card h3 { margin-top: 4px; }
+      .content-card p:last-child { margin-bottom: 0; }
+      ul.rules { margin: 8px 0 12px; padding-inline-start: 22px; }
+      ul.rules li { margin-bottom: 8px; }
+      a { color: var(--green); font-weight: 600; }
+      a:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; border-radius: 4px; }
+      .faq-item { border: 1px solid var(--page-border); border-radius: 12px; background: var(--page-card); margin: 10px 0; overflow: hidden; }
+      .faq-item summary {
+        cursor: pointer; font-weight: 700; padding: 14px 18px; min-height: 48px;
+        display: flex; align-items: center; list-style: none;
+      }
+      .faq-item summary::-webkit-details-marker { display: none; }
+      .faq-item summary::after { content: "+"; margin-inline-start: auto; font-size: 1.3rem; color: var(--green); padding-inline-start: 12px; }
+      .faq-item[open ] summary::after { content: "–"; }
+      .faq-item .faq-body { padding: 0 18px 16px; color: var(--page-ink); }
+      .faq-item .faq-body p { margin: 0; }
+      .disclaimer {
+        margin-top: 40px; padding: 16px 18px; border: 1px dashed var(--page-border);
+        border-radius: 12px; color: var(--page-muted); font-size: 0.92rem; background: var(--page-card);
+      }
+      .quick-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 6px; }
+      .quick-nav a {
+        display: inline-flex; align-items: center; min-height: 40px; padding: 6px 14px;
+        border: 1px solid var(--page-border); border-radius: 999px; background: var(--page-card);
+        text-decoration: none; font-size: 0.92rem;
+      }
+      .quick-nav a:hover { border-color: var(--green); }
+      @media (max-width: 560px) {
+        .wrap { padding: 20px 14px 44px; }
+        .content-card { padding: 16px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <h1>Iqama Check Online (2026): Check Iqama Status, Expiry &amp; Validity in Saudi Arabia</h1>
+      <p class="intro">Check your iqama expiry, validity and labor status online — free, in seconds, and without sending your number to any server. Enter the Hijri expiry date printed on your iqama card below to see exactly how many days you have left, validate an iqama or border number, or jump straight to the official check on Absher, Muqeem or HRSD.</p>
+      <p class="meta-line">Last updated: December 2, 2026 · Reviewed by IqamaCheckSA Editorial Team</p>
+
+      <!-- IQSA TOOL START -->
+      <div id="iqsa-tool" dir="ltr" lang="en">
+        <style>
+          #iqsa-tool {
+            --iqsa-green: #006C35; --iqsa-green-dark: #00552A; --iqsa-border: #DCE5EC;
+            --iqsa-ink: #17251C; --iqsa-muted: #54645A; --iqsa-card: #FFFFFF; --iqsa-bg: #F7FAF8;
+            --iqsa-soft: #E9F4ED; --iqsa-amber-bg: #FFF6E0; --iqsa-amber: #8A5A00;
+            --iqsa-red-bg: #FDECEC; --iqsa-red: #9E1B1B;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans Arabic", sans-serif;
+            color: var(--iqsa-ink); background: var(--iqsa-card);
+            border: 1px solid var(--iqsa-border); border-radius: 16px;
+            padding: 20px; margin: 8px 0 10px; line-height: 1.55;
+            box-shadow: 0 2px 10px rgba(0, 60, 30, 0.06);
+          }
+          @media (prefers-color-scheme: dark) {
+            #iqsa-tool {
+              --iqsa-ink: #E9F2EC; --iqsa-muted: #A9BCB0; --iqsa-card: #14211A; --iqsa-bg: #0F1A13;
+              --iqsa-border: #2C4234; --iqsa-soft: #1C2E23; --iqsa-green: #35B26B; --iqsa-green-dark: #7FD6A4;
+              --iqsa-amber-bg: #2E2712; --iqsa-amber: #F2C96B; --iqsa-red-bg: #33191B; --iqsa-red: #F19A9E;
+            }
+          }
+          #iqsa-tool * { box-sizing: border-box; }
+          #iqsa-tool .iqsa-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; }
+          #iqsa-tool .iqsa-title { font-size: 1.25rem; font-weight: 800; margin: 0; flex: 1 1 auto; color: var(--iqsa-ink); }
+          #iqsa-tool .iqsa-lang { display: inline-flex; border: 1px solid var(--iqsa-border); border-radius: 999px; overflow: hidden; }
+          #iqsa-tool .iqsa-lang button {
+            border: 0; background: transparent; color: var(--iqsa-muted); cursor: pointer;
+            font: inherit; font-weight: 700; font-size: 0.92rem; padding: 8px 16px; min-height: 40px;
+          }
+          #iqsa-tool .iqsa-lang button.iqsa-on { background: var(--iqsa-green); color: #fff; }
+          #iqsa-tool .iqsa-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+          #iqsa-tool .iqsa-tab {
+            flex: 1 1 calc(20% - 8px); min-width: 118px; min-height: 48px;
+            border: 1px solid var(--iqsa-border); background: var(--iqsa-bg); color: var(--iqsa-ink);
+            border-radius: 10px; font: inherit; font-weight: 700; font-size: 0.95rem; cursor: pointer; padding: 8px 10px;
+          }
+          #iqsa-tool .iqsa-tab[aria-selected="true"] { background: var(--iqsa-green); border-color: var(--iqsa-green); color: #fff; }
+          #iqsa-tool .iqsa-tab:focus-visible, #iqsa-tool button:focus-visible, #iqsa-tool a:focus-visible,
+          #iqsa-tool input:focus-visible, #iqsa-tool select:focus-visible { outline: 3px solid var(--iqsa-green); outline-offset: 2px; }
+          #iqsa-tool .iqsa-panel { display: none; }
+          #iqsa-tool .iqsa-panel.iqsa-show { display: block; }
+          #iqsa-tool .iqsa-label { display: block; font-weight: 700; font-size: 0.94rem; margin: 12px 0 6px; }
+          #iqsa-tool .iqsa-seg { display: inline-flex; border: 1px solid var(--iqsa-border); border-radius: 10px; overflow: hidden; }
+          #iqsa-tool .iqsa-seg button {
+            border: 0; background: transparent; color: var(--iqsa-muted); cursor: pointer;
+            font: inherit; font-weight: 700; padding: 8px 18px; min-height: 44px;
+          }
+          #iqsa-tool .iqsa-seg button.iqsa-on { background: var(--iqsa-green); color: #fff; }
+          #iqsa-tool .iqsa-row { display: flex; gap: 10px; flex-wrap: wrap; }
+          #iqsa-tool .iqsa-field { flex: 1 1 110px; }
+          #iqsa-tool .iqsa-field-grow { flex: 2 1 170px; }
+          #iqsa-tool input, #iqsa-tool select {
+            width: 100%; font: inherit; color: var(--iqsa-ink); background: var(--iqsa-bg);
+            border: 1px solid var(--iqsa-border); border-radius: 10px; padding: 10px 12px; min-height: 48px;
+          }
+          #iqsa-tool .iqsa-num { width: 100%; letter-spacing: 0.06em; }
+          #iqsa-tool .iqsa-go {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            background: var(--iqsa-green); color: #fff; border: 0; border-radius: 10px;
+            font: inherit; font-weight: 800; font-size: 1rem; cursor: pointer;
+            padding: 12px 26px; min-height: 52px; margin-top: 16px; width: 100%;
+          }
+          #iqsa-tool .iqsa-go:hover { background: var(--iqsa-green-dark); color: #fff; }
+          @media (prefers-color-scheme: dark) { #iqsa-tool .iqsa-go:hover { color: #0F1A13; } }
+          #iqsa-tool .iqsa-error {
+            display: none; margin-top: 14px; padding: 12px 14px; border-radius: 10px;
+            background: var(--iqsa-red-bg); color: var(--iqsa-red); font-weight: 600; font-size: 0.95rem;
+          }
+          #iqsa-tool .iqsa-error.iqsa-show { display: block; }
+          #iqsa-tool .iqsa-result { display: none; margin-top: 16px; border: 1px solid var(--iqsa-border); border-radius: 12px; padding: 16px; background: var(--iqsa-bg); }
+          #iqsa-tool .iqsa-result.iqsa-show { display: block; }
+          #iqsa-tool .iqsa-badge {
+            display: inline-block; font-weight: 800; font-size: 0.9rem; padding: 5px 14px; border-radius: 999px; margin-bottom: 8px;
+          }
+          #iqsa-tool .iqsa-badge.ok { background: var(--iqsa-soft); color: var(--iqsa-green-dark); }
+          #iqsa-tool .iqsa-badge.warn { background: var(--iqsa-amber-bg); color: var(--iqsa-amber); }
+          #iqsa-tool .iqsa-badge.bad { background: var(--iqsa-red-bg); color: var(--iqsa-red); }
+          #iqsa-tool .iqsa-bignum { font-size: 2.6rem; font-weight: 800; line-height: 1.1; color: var(--iqsa-ink); }
+          #iqsa-tool .iqsa-bignum small { font-size: 1rem; font-weight: 700; color: var(--iqsa-muted); }
+          #iqsa-tool .iqsa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+          #iqsa-tool .iqsa-cell { background: var(--iqsa-card); border: 1px solid var(--iqsa-border); border-radius: 10px; padding: 10px 12px; }
+          #iqsa-tool .iqsa-cell .k { display: block; font-size: 0.8rem; font-weight: 700; color: var(--iqsa-muted); margin-bottom: 2px; }
+          #iqsa-tool .iqsa-cell .v { font-weight: 700; font-size: 0.98rem; }
+          #iqsa-tool .iqsa-guide { margin: 14px 0 0; font-size: 0.96rem; }
+          #iqsa-tool .iqsa-verdict { font-weight: 700; font-size: 1rem; margin: 0 0 4px; }
+          #iqsa-tool .iqsa-type { color: var(--iqsa-muted); font-size: 0.93rem; margin: 0 0 10px; }
+          #iqsa-tool .iqsa-steps-title { font-weight: 800; margin: 10px 0 6px; }
+          #iqsa-tool ol.iqsa-steps { margin: 0 0 14px; padding-inline-start: 22px; }
+          #iqsa-tool ol.iqsa-steps li { margin-bottom: 6px; }
+          #iqsa-tool .iqsa-portal {
+            display: inline-flex; align-items: center; justify-content: center; min-height: 50px;
+            background: var(--iqsa-green); color: #fff; text-decoration: none; font-weight: 800;
+            border-radius: 10px; padding: 12px 24px;
+          }
+          #iqsa-tool .iqsa-portal:hover { background: var(--iqsa-green-dark); color: #fff; }
+          @media (prefers-color-scheme: dark) { #iqsa-tool .iqsa-portal:hover { color: #0F1A13; } }
+          #iqsa-tool .iqsa-foot {
+            margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--iqsa-border);
+            color: var(--iqsa-muted); font-size: 0.87rem;
+          }
+          #iqsa-tool .iqsa-foot p { margin: 0; }
+          @media (max-width: 560px) {
+            #iqsa-tool { padding: 16px 14px; }
+            #iqsa-tool .iqsa-tab { flex: 1 1 calc(50% - 8px); min-width: 0; }
+            #iqsa-tool .iqsa-grid { grid-template-columns: 1fr; }
+            #iqsa-tool .iqsa-portal { width: 100%; }
+          }
+        </style>
+
+        <div class="iqsa-head">
+          <h2 class="iqsa-title" data-t="toolTitle">Iqama Check Tool</h2>
+          <div class="iqsa-lang" role="group" aria-label="Language">
+            <button type="button" id="iqsa-lang-en" class="iqsa-on">EN</button>
+            <button type="button" id="iqsa-lang-ar">عربي</button>
+          </div>
+        </div>
+
+        <div class="iqsa-tabs" role="tablist">
+          <button type="button" class="iqsa-tab" role="tab" id="iqsa-tabbtn-0" aria-selected="true" data-tab="0" data-t="tab1">Expiry Checker</button>
+          <button type="button" class="iqsa-tab" role="tab" id="iqsa-tabbtn-1" aria-selected="false" data-tab="1" data-t="tab2">Iqama Number</button>
+          <button type="button" class="iqsa-tab" role="tab" id="iqsa-tabbtn-2" aria-selected="false" data-tab="2" data-t="tab3">Border → Iqama</button>
+          <button type="button" class="iqsa-tab" role="tab" id="iqsa-tabbtn-3" aria-selected="false" data-tab="3" data-t="tab4">Employer (Muqeem)</button>
+          <button type="button" class="iqsa-tab" role="tab" id="iqsa-tabbtn-4" aria-selected="false" data-tab="4" data-t="tab5">Red / Green Status</button>
+        </div>
+
+        <!-- Tab 1: Expiry Checker -->
+        <section class="iqsa-panel iqsa-show" id="iqsa-panel-0" role="tabpanel" aria-labelledby="iqsa-tabbtn-0">
+          <span class="iqsa-label" data-t="calendarLabel" style="margin-top:0;">Expiry date is in:</span>
+          <div class="iqsa-seg" role="group" aria-label="Calendar">
+            <button type="button" id="iqsa-cal-hijri" class="iqsa-on" data-t="hijri">Hijri</button>
+            <button type="button" id="iqsa-cal-greg" data-t="greg">Gregorian</button>
+          </div>
+          <div class="iqsa-row">
+            <div class="iqsa-field">
+              <label class="iqsa-label" for="iqsa-day" data-t="day">Day</label>
+              <input id="iqsa-day" type="number" inputmode="numeric" min="1" max="31" autocomplete="off" />
+            </div>
+            <div class="iqsa-field iqsa-field-grow">
+              <label class="iqsa-label" for="iqsa-month" data-t="month">Month</label>
+              <select id="iqsa-month"></select>
+            </div>
+            <div class="iqsa-field">
+              <label class="iqsa-label" for="iqsa-year" data-t="year">Year</label>
+              <input id="iqsa-year" type="number" inputmode="numeric" min="1300" max="2100" autocomplete="off" />
+            </div>
+          </div>
+          <button type="button" class="iqsa-go" id="iqsa-check-expiry" data-t="checkExpiry">Check Expiry</button>
+          <div class="iqsa-error" id="iqsa-expiry-error" role="alert"></div>
+          <div class="iqsa-result" id="iqsa-expiry-result" aria-live="polite">
+            <span class="iqsa-badge" id="iqsa-badge"></span>
+            <div class="iqsa-bignum"><span id="iqsa-days"></span> <small id="iqsa-days-label"></small></div>
+            <div class="iqsa-grid">
+              <div class="iqsa-cell"><span class="k" data-t="lblExpiryG">Expiry (Gregorian)</span><span class="v" id="iqsa-exp-g"></span></div>
+              <div class="iqsa-cell"><span class="k" data-t="lblExpiryH">Expiry (Hijri)</span><span class="v" id="iqsa-exp-h"></span></div>
+              <div class="iqsa-cell"><span class="k" data-t="lblTodayG">Today (Gregorian)</span><span class="v" id="iqsa-today-g"></span></div>
+              <div class="iqsa-cell"><span class="k" data-t="lblTodayH">Today (Hijri)</span><span class="v" id="iqsa-today-h"></span></div>
+              <div class="iqsa-cell"><span class="k" data-t="lblRenewal">Start preparing (90 days before)</span><span class="v" id="iqsa-renewal"></span></div>
+            </div>
+            <p class="iqsa-guide" id="iqsa-guide"></p>
+          </div>
+        </section>
+
+        <!-- Tab 2: Iqama Number -->
+        <section class="iqsa-panel" id="iqsa-panel-1" role="tabpanel" aria-labelledby="iqsa-tabbtn-1">
+          <label class="iqsa-label" for="iqsa-iqama" data-t="iqamaLabel" style="margin-top:0;">Iqama number (10 digits)</label>
+          <input class="iqsa-num" id="iqsa-iqama" type="text" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="2xxxxxxxxx" dir="ltr" />
+          <span class="iqsa-label" data-t="absherQ">Do you have Absher?</span>
+          <div class="iqsa-seg" role="group" aria-label="Absher">
+            <button type="button" id="iqsa-absher-yes" class="iqsa-on" data-t="haveAbsher">I have Absher</button>
+            <button type="button" id="iqsa-absher-no" data-t="noAbsher">No Absher</button>
+          </div>
+          <button type="button" class="iqsa-go" id="iqsa-check-iqama" data-t="checkNumber">Check Number</button>
+          <div class="iqsa-error" id="iqsa-iqama-error" role="alert"></div>
+          <div class="iqsa-result" id="iqsa-iqama-result" aria-live="polite">
+            <p class="iqsa-verdict" id="iqsa-iqama-verdict"></p>
+            <p class="iqsa-type" id="iqsa-iqama-type"></p>
+            <p class="iqsa-steps-title" id="iqsa-iqama-steps-title"></p>
+            <ol class="iqsa-steps" id="iqsa-iqama-steps"></ol>
+            <a class="iqsa-portal" id="iqsa-iqama-portal" href="https://www.absher.sa" target="_blank" rel="noopener">Open Absher ↗</a>
+          </div>
+        </section>
+
+        <!-- Tab 3: Border → Iqama -->
+        <section class="iqsa-panel" id="iqsa-panel-2" role="tabpanel" aria-labelledby="iqsa-tabbtn-2">
+          <label class="iqsa-label" for="iqsa-border" data-t="borderLabel" style="margin-top:0;">Border number (10 digits)</label>
+          <input class="iqsa-num" id="iqsa-border" type="text" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="xxxxxxxxxx" dir="ltr" />
+          <button type="button" class="iqsa-go" id="iqsa-check-border" data-t="checkBorder">Find My Iqama Number</button>
+          <div class="iqsa-error" id="iqsa-border-error" role="alert"></div>
+          <div class="iqsa-result" id="iqsa-border-result" aria-live="polite">
+            <p class="iqsa-verdict" id="iqsa-border-verdict"></p>
+            <p class="iqsa-steps-title" data-t="borderTitle">Find your iqama number using your border number:</p>
+            <ol class="iqsa-steps" id="iqsa-border-steps"></ol>
+            <p class="iqsa-guide" data-t="borderFind">Lost your border number? Find it on Absher's public “Query Border Number” service using your visa number and visa issue date (Non-GCC citizens) — note that the visa number is not your passport number.</p>
+            <a class="iqsa-portal" href="https://es.hrsd.gov.sa/Services/Inquiry/NonSaudiEmpInquiry.aspx" target="_blank" rel="noopener" data-t="btnHrsd">Open HRSD ↗</a>
+          </div>
+        </section>
+
+        <!-- Tab 4: Employer (Muqeem) -->
+        <section class="iqsa-panel" id="iqsa-panel-3" role="tabpanel" aria-labelledby="iqsa-tabbtn-3">
+          <label class="iqsa-label" for="iqsa-emp" data-t="empLabel" style="margin-top:0;">Employee iqama number (10 digits)</label>
+          <input class="iqsa-num" id="iqsa-emp" type="text" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="2xxxxxxxxx" dir="ltr" />
+          <button type="button" class="iqsa-go" id="iqsa-check-emp" data-t="checkEmp">Check Employee</button>
+          <div class="iqsa-error" id="iqsa-emp-error" role="alert"></div>
+          <div class="iqsa-result" id="iqsa-emp-result" aria-live="polite">
+            <p class="iqsa-verdict" id="iqsa-emp-verdict"></p>
+            <p class="iqsa-type" id="iqsa-emp-type"></p>
+            <p class="iqsa-steps-title" data-t="empTitle">Check staff iqama on Muqeem:</p>
+            <ol class="iqsa-steps" id="iqsa-emp-steps"></ol>
+            <a class="iqsa-portal" href="https://muqeem.sa" target="_blank" rel="noopener" data-t="btnMuqeem">Open Muqeem ↗</a>
+          </div>
+        </section>
+
+        <!-- Tab 5: Red / Green Status -->
+        <section class="iqsa-panel" id="iqsa-panel-4" role="tabpanel" aria-labelledby="iqsa-tabbtn-4">
+          <p class="iqsa-guide" data-t="rgIntro" style="margin-top:0;">“Red” and “green” usually describe your employer's Nitaqat (Saudization) band — not your iqama card. Check the band free on HRSD, then decode it here.</p>
+
+          <span class="iqsa-label" data-t="rgStepsTitle">Step 1 — Get your employer's band on HRSD (free, no Absher)</span>
+          <ol class="iqsa-steps">
+            <li data-t="rgStep1">Open the HRSD Non-Saudi Employee Inquiry (button below).</li>
+            <li data-t="rgStep2">Enter one number: رقم الإقامة (iqama) or رقم الحدود (border) or رقم الجواز (passport), then choose your nationality (الجنسية).</li>
+            <li data-t="rgStep3">Type the verification code (رمز التحقق) and press استعلام (Search).</li>
+            <li data-t="rgStep4">Read your employer's band next to تقييم المنشأة (establishment evaluation). The result also shows your work-permit number and employment status.</li>
+          </ol>
+          <a class="iqsa-portal" href="https://es.hrsd.gov.sa/Services/Inquiry/NonSaudiEmpInquiry.aspx" target="_blank" rel="noopener" data-t="rgHrsdBtn">Open HRSD Inquiry</a>
+
+          <span class="iqsa-label" data-t="rgDecodeTitle">Step 2 — What does the band mean for you?</span>
+          <div class="iqsa-field">
+            <label class="iqsa-label" for="iqsa-band" data-t="rgBandLabel">Employer's Nitaqat band</label>
+            <select id="iqsa-band">
+              <option value="platinum" data-t="bandPlatinum">Platinum</option>
+              <option value="high" data-t="bandHigh">High Green</option>
+              <option value="medium" data-t="bandMedium">Medium Green</option>
+              <option value="low" data-t="bandLow">Low Green</option>
+              <option value="red" data-t="bandRed">Red</option>
+            </select>
+          </div>
+          <div class="iqsa-result iqsa-show" id="iqsa-band-result" aria-live="polite">
+            <span class="iqsa-badge ok" id="iqsa-band-badge"></span>
+            <p class="iqsa-guide" id="iqsa-band-text"></p>
+          </div>
+
+          <p class="iqsa-guide" data-t="rgValidityNote">Different colour, different meaning: some apps show your own iqama as green (valid) or red (expired). That is about your expiry date — check it in the Expiry Checker tab and confirm on Absher. Your employer's band can be green while your iqama is about to expire, and the other way round.</p>
+        </section>
+
+        <div class="iqsa-foot"><p data-t="footer">This free tool checks number format and dates in your browser. It does not connect to government databases and does not store or send your data. Official iqama status is available only on Absher, Muqeem and HRSD — the buttons above open those official portals. IqamaCheckSA is an unofficial guide and is not affiliated with the Saudi government.</p></div>
+      </div>
+
+      <script data-no-optimize="1">
+      (function () {
+        'use strict';
+
+        /* ---- Tested algorithms (Umm al-Qura + Saudi check digit) ---- */
+        var iqsaFmt = new Intl.DateTimeFormat('en-SA-u-ca-islamic-umalqura', {
+          day: 'numeric', month: 'numeric', year: 'numeric', timeZone: 'UTC'
+        });
+        function iqsaGregToHijri(date) {
+          var parts = iqsaFmt.formatToParts(date);
+          var get = function (t) { return parseInt(parts.find(function (p) { return p.type === t; }).value, 10); };
+          return { y: get('year'), m: get('month'), d: get('day') };
+        }
+        function iqsaHijriToGreg(hy, hm, hd) {
+          var target = [hy, hm, hd];
+          var lo = Math.floor(Date.UTC(1900, 0, 1) / 86400000);
+          var hi = Math.floor(Date.UTC(2100, 0, 1) / 86400000);
+          var cmp = function (a, b) { return (a[0] - b[0]) || (a[1] - b[1]) || (a[2] - b[2]); };
+          while (lo <= hi) {
+            var mid = Math.floor((lo + hi) / 2);
+            var dt = new Date(mid * 86400000);
+            var h = iqsaGregToHijri(dt);
+            var c = cmp([h.y, h.m, h.d], target);
+            if (c === 0) return dt;
+            if (c < 0) lo = mid + 1; else hi = mid - 1;
+          }
+          return null;
+        }
+        function iqsaChecksumValid(num) {
+          if (!/^\d{10}$/.test(num)) return false;
+          var sum = 0;
+          for (var i = 0; i < 9; i++) {
+            var d = parseInt(num[i], 10);
+            if (i % 2 === 0) { d = d * 2; d = Math.floor(d / 10) + (d % 10); }
+            sum += d;
+          }
+          return ((10 - (sum % 10)) % 10) === parseInt(num[9], 10);
+        }
+
+        /* ---- Month names ---- */
+        var MONTHS = {
+          hijri: {
+            en: ["Muharram", "Safar", "Rabi' al-Awwal", "Rabi' al-Thani", "Jumada al-Awwal", "Jumada al-Thani", "Rajab", "Sha'ban", "Ramadan", "Shawwal", "Dhul-Qa'dah", "Dhul-Hijjah"],
+            ar: ["محرم", "صفر", "ربيع الأول", "ربيع الآخر", "جمادى الأولى", "جمادى الآخرة", "رجب", "شعبان", "رمضان", "شوال", "ذو القعدة", "ذو الحجة"]
+          },
+          greg: {
+            en: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+            ar: ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
+          }
+        };
+
+        /* ---- UI strings ---- */
+        var T = {
+          en: {
+            toolTitle: "Iqama Check Tool",
+            tab1: "Expiry Checker", tab2: "Iqama Number", tab3: "Border → Iqama", tab4: "Employer (Muqeem)", tab5: "Red / Green Status",
+            rgIntro: "“Red” and “green” usually describe your employer's Nitaqat (Saudization) band — not your iqama card. Check the band free on HRSD, then decode it here.",
+            rgStepsTitle: "Step 1 — Get your employer's band on HRSD (free, no Absher)",
+            rgStep1: "Open the HRSD Non-Saudi Employee Inquiry (button below).",
+            rgStep2: "Enter one number: رقم الإقامة (iqama) or رقم الحدود (border) or رقم الجواز (passport), then choose your nationality (الجنسية).",
+            rgStep3: "Type the verification code (رمز التحقق) and press استعلام (Search).",
+            rgStep4: "Read your employer's band next to تقييم المنشأة (establishment evaluation). The result also shows your work-permit number and employment status.",
+            rgHrsdBtn: "Open HRSD Inquiry",
+            rgDecodeTitle: "Step 2 — What does the band mean for you?",
+            rgBandLabel: "Employer's Nitaqat band",
+            bandPlatinum: "Platinum", bandHigh: "High Green", bandMedium: "Medium Green", bandLow: "Low Green", bandRed: "Red",
+            bandOkBadge: "Compliant — full services",
+            bandLowBadge: "Compliant — some services suspended",
+            bandRedBadge: "Not compliant — services suspended",
+            bandFullText: "Your employer meets its Saudization quota. New visas, profession changes, work-permit renewals and transfers are all open, so your iqama renewal should run normally once fees and insurance are paid.",
+            bandLowText: "Your employer just meets the minimum quota. Work-permit renewals continue, so your iqama can still be renewed — but new visas and profession changes are suspended for the company.",
+            bandRedText: "Your employer does not meet its Saudization quota. The company cannot issue or renew work permits, and visas, profession changes and transfers are suspended — this is the usual reason an iqama renewal suddenly stalls. Only the employer can fix the band. Ask HR in writing what the plan is, and check your transfer options on Qiwa; workers with long-expired iqamas may qualify to transfer without employer consent under the labour reform rules.",
+            rgValidityNote: "Different colour, different meaning: some apps show your own iqama as green (valid) or red (expired). That is about your expiry date — check it in the Expiry Checker tab and confirm on Absher. Your employer's band can be green while your iqama is about to expire, and the other way round.",
+            calendarLabel: "Expiry date is in:", hijri: "Hijri", greg: "Gregorian",
+            day: "Day", month: "Month", year: "Year", checkExpiry: "Check Expiry",
+            statusValid: "Valid", statusWindow: "Start preparing", statusRenewNow: "Renew now", statusCritical: "Critical — renew immediately", statusExpired: "Expired",
+            daysLeft: "days remaining", daysAgo: "days since expiry",
+            lblExpiryG: "Expiry (Gregorian)", lblExpiryH: "Expiry (Hijri)",
+            lblTodayG: "Today (Gregorian)", lblTodayH: "Today (Hijri)", lblRenewal: "Start preparing (90 days before)",
+            guideValid: "Your iqama is still valid. Start preparing about 90 days before expiry — widely reported guidance is that renewal can begin in that period — and ask your employer to renew well before the deadline. Keep your health insurance active.",
+            guideWindow: "You are inside the 90-day preparation period. Ask your employer to start the renewal — valid CHI health insurance is required before the iqama can be renewed, and Jawazat asks residents to renew at least 3 days before expiry.",
+            guideRenewNow: "Less than 30 days left — ask your employer to renew now. Valid CHI health insurance is required first, and Jawazat asks residents to renew at least 3 days before expiry.",
+            guideCritical: "Critical: 3 days or less remain. Jawazat's published deadline is to renew at least 3 days before expiry — contact your employer today so the renewal is filed immediately.",
+            guideExpired: "This iqama has expired. Renew as soon as possible through your employer. Late-renewal fines were SAR 500 the first time and SAR 1,000 the second time, with deportation on a third delay (Jawazat, February 2020) — confirm the current amount on Absher or Muqeem.",
+            errHijri: "That Hijri date does not exist — please check the day and month (some Hijri months have only 29 days).",
+            errGreg: "That date does not exist — please check the day and month.",
+            errFields: "Please enter a complete date: day, month and year.",
+            iqamaLabel: "Iqama number (10 digits)", absherQ: "Do you have Absher?",
+            haveAbsher: "I have Absher", noAbsher: "No Absher", checkNumber: "Check Number",
+            verdictValid: "✓ Valid format — this number passes the Saudi check-digit test.",
+            verdictInvalid: "⚠ Check the number — it does not pass the check-digit test. Re-enter it exactly as printed on your card.",
+            typeResident: "Starts with 2 — a resident iqama number.",
+            typeCitizen: "Starts with 1 — a Saudi national ID number.",
+            typeVisitor: "Starts with 3 or 5 — a visitor number, not an iqama. If this is your entry number, use the Border → Iqama tab instead.",
+            typeHajj: "Starts with 6 — a Hajj pilgrim number, not a resident iqama.",
+            typeEstablishment: "Starts with 7 — an establishment (company) number, not a personal iqama.",
+            typeUnknown: "Iqama and national ID numbers start with 1 or 2 — please double-check the first digit.",
+            stepsAbsherTitle: "Check your status on Absher:",
+            stepsAbsher: ["Log in to Absher Individuals (app or absher.sa) — this service needs a logged-in digital ID.", "Open E-Services → Employee Inquiries → Public Query Resident ID Expiry.", "Enter your iqama number and the visual code — Absher shows whether the iqama is active or expired and its expiry date. Your Digital Iqama in the Absher / Tawakkalna app also shows the expiry."],
+            stepsNoAbsherTitle: "Check on HRSD (no Absher needed):",
+            stepsNoAbsher: ["Open the HRSD Non-Saudi Employee Inquiry (button below) — no login needed.", "Enter your iqama number (رقم الإقامة), border number (رقم الحدود) or passport number (رقم الجواز), choose your nationality (الجنسية), type the verification code (رمز التحقق) and press استعلام (Search).", "The result shows your employer, your work status (“On the Job” = active; “Absent from Work” = a huroob report exists) and your employer's Nitaqat band next to تقييم المنشأة.", "For the expiry date without Absher, use the HRSD individual inquiry instead: iqama or border number + date of birth + image code, then an OTP to your registered Saudi mobile — it can show the expiry date. Your employer can also confirm it on Muqeem."],
+            btnAbsher: "Open Absher ↗", btnHrsd: "Open HRSD ↗", btnMuqeem: "Open Muqeem ↗",
+            err10: "Please enter exactly 10 digits (numbers only).",
+            borderLabel: "Border number (10 digits)", checkBorder: "Find My Iqama Number",
+            borderTitle: "Find your iqama number using your border number:",
+            borderSteps: ["Open the HRSD Non-Saudi Employee Inquiry (button below).", "Choose رقم الحدود (Border Number), enter your 10-digit border number, choose your nationality (الجنسية), type the verification code (رمز التحقق) and press استعلام (Search).", "If your employer has issued your iqama, your iqama number and status appear on the result.", "If nothing appears, your residency has not been processed yet — contact your employer."],
+            borderFind: "Lost your border number? Find it on Absher's public “Query Border Number” service using your visa number and visa issue date (Non-GCC citizens) — note that the visa number is not your passport number.",
+            borderOk: "✓ Format looks correct — follow the steps below on the official HRSD portal.",
+            empLabel: "Employee iqama number (10 digits)", checkEmp: "Check Employee",
+            empTitle: "Check staff iqama on Muqeem:",
+            empSteps: ["Log in to muqeem.sa with your company account.", "Open the resident / employee inquiry and enter the iqama number.", "Muqeem shows the status and iqama expiry, and lets you print the iqama details."],
+            footer: "This free tool checks number format and dates in your browser. It does not connect to government databases and does not store or send your data. Official iqama status is available only on Absher, Muqeem and HRSD — the buttons above open those official portals. IqamaCheckSA is an unofficial guide and is not affiliated with the Saudi government."
+          },
+          ar: {
+            toolTitle: "أداة التحقق من الإقامة",
+            tab1: "فحص الانتهاء", tab2: "رقم الإقامة", tab3: "رقم الحدود", tab4: "أصحاب العمل (مقيم)", tab5: "حالة الأحمر والأخضر",
+            rgIntro: "«الأحمر» و«الأخضر» يصفان عادة نطاق نطاقات (السعودة) الخاص بصاحب العمل — وليس بطاقة إقامتك. تحقق من النطاق مجانًا في منصة الموارد البشرية ثم فسّر النتيجة هنا.",
+            rgStepsTitle: "الخطوة ١ — اعرف نطاق صاحب العمل في الموارد البشرية (مجانًا، بدون أبشر)",
+            rgStep1: "افتح خدمة الاستعلام عن موظف وافد في منصة الموارد البشرية (الزر أدناه).",
+            rgStep2: "أدخل رقمًا واحدًا: رقم الإقامة أو رقم الحدود أو رقم الجواز، ثم اختر الجنسية.",
+            rgStep3: "اكتب رمز التحقق واضغط «استعلام».",
+            rgStep4: "اقرأ نطاق صاحب العمل بجانب «تقييم المنشأة». وتظهر النتيجة أيضًا رقم رخصة العمل وحالة التوظيف.",
+            rgHrsdBtn: "فتح استعلام الموارد البشرية",
+            rgDecodeTitle: "الخطوة ٢ — ماذا يعني النطاق بالنسبة لك؟",
+            rgBandLabel: "نطاق نطاقات صاحب العمل",
+            bandPlatinum: "بلاتيني", bandHigh: "أخضر مرتفع", bandMedium: "أخضر متوسط", bandLow: "أخضر منخفض", bandRed: "أحمر",
+            bandOkBadge: "ملتزم — جميع الخدمات متاحة",
+            bandLowBadge: "ملتزم — بعض الخدمات موقوفة",
+            bandRedBadge: "غير ملتزم — الخدمات موقوفة",
+            bandFullText: "صاحب العمل يحقق نسبة السعودية المطلوبة. التأشيرات الجديدة وتغيير المهن وتجديد رخص العمل ونقل الخدمات كلها متاحة، لذا يجب أن يسير تجديد إقامتك بشكل طبيعي بعد سداد الرسوم والتأمين.",
+            bandLowText: "صاحب العمل يحقق الحد الأدنى فقط. تجديد رخص العمل مستمر، لذا يمكن تجديد إقامتك — لكن التأشيرات الجديدة وتغيير المهن موقوفة عن المنشأة.",
+            bandRedText: "صاحب العمل لا يحقق نسبة السعودية. لا تستطيع المنشأة إصدار أو تجديد رخص العمل، والتأشيرات وتغيير المهن ونقل الخدمات موقوفة — وهذا هو السبب المعتاد لتوقف تجديد الإقامة فجأة. صاحب العمل وحده يستطيع إصلاح النطاق. اسأل الموارد البشرية كتابةً عن الخطة، وتحقق من خيارات النقل في قوى؛ فقد يحق للعمال الذين انتهت إقامتهم منذ فترة طويلة النقل دون موافقة صاحب العمل وفق قواعد إصلاح سوق العمل.",
+            rgValidityNote: "لون مختلف ومعنى مختلف: بعض التطبيقات تعرض إقامتك أنت بالأخضر (سارية) أو الأحمر (منتهية). هذا يتعلق بتاريخ انتهاء إقامتك — تحقق منه في تبويب فحص الانتهاء وأكّده في أبشر. قد يكون نطاق صاحب العمل أخضر بينما إقامتك على وشك الانتهاء، والعكس صحيح.",
+            calendarLabel: "تاريخ الانتهاء بـ:", hijri: "هجري", greg: "ميلادي",
+            day: "اليوم", month: "الشهر", year: "السنة", checkExpiry: "تحقق من الانتهاء",
+            statusValid: "سارية", statusWindow: "ابدأ الاستعداد للتجديد", statusRenewNow: "جدّد الآن", statusCritical: "حرج — جدّد فورًا", statusExpired: "منتهية",
+            daysLeft: "يوم متبقٍ على الانتهاء", daysAgo: "يوم مضى على الانتهاء",
+            lblExpiryG: "الانتهاء (ميلادي)", lblExpiryH: "الانتهاء (هجري)",
+            lblTodayG: "اليوم (ميلادي)", lblTodayH: "اليوم (هجري)", lblRenewal: "ابدأ الاستعداد (قبل 90 يومًا)",
+            guideValid: "إقامتك ما زالت سارية. ابدأ الاستعداد قبل نحو 90 يومًا من الانتهاء — إذ تفيد إرشادات منتشرة بأن التجديد يمكن أن يبدأ في تلك الفترة — واطلب من صاحب العمل التجديد قبل الموعد النهائي بوقت كافٍ، وحافظ على سريان التأمين الصحي.",
+            guideWindow: "أنت داخل فترة الاستعداد البالغة 90 يومًا. اطلب من صاحب العمل بدء التجديد — يشترط وجود تأمين صحي سارٍ قبل تجديد الإقامة، وتطلب الجوازات التجديد قبل الانتهاء بثلاثة أيام على الأقل.",
+            guideRenewNow: "تبقّى أقل من 30 يومًا — اطلب من صاحب العمل التجديد الآن. يشترط التأمين الصحي الساري أولًا، وتطلب الجوازات التجديد قبل الانتهاء بثلاثة أيام على الأقل.",
+            guideCritical: "حرج: تبقّى 3 أيام أو أقل. الموعد المنشور من الجوازات هو التجديد قبل الانتهاء بثلاثة أيام على الأقل — تواصل مع صاحب العمل اليوم ليُقدَّم التجديد فورًا.",
+            guideExpired: "هذه الإقامة منتهية. جدّدها في أقرب وقت ممكن عن طريق صاحب العمل. غرامات التأخير كانت 500 ريال أول مرة و1,000 ريال ثاني مرة، مع الترحيل عند التأخير الثالث (الجوازات، فبراير 2020) — تحقق من المبلغ الحالي على أبشر أو مقيم.",
+            errHijri: "هذا التاريخ الهجري غير موجود — يرجى التحقق من اليوم والشهر (بعض الأشهر الهجرية 29 يومًا فقط).",
+            errGreg: "هذا التاريخ غير موجود — يرجى التحقق من اليوم والشهر.",
+            errFields: "يرجى إدخال تاريخ كامل: اليوم والشهر والسنة.",
+            iqamaLabel: "رقم الإقامة (10 أرقام)", absherQ: "هل لديك حساب أبشر؟",
+            haveAbsher: "لديّ أبشر", noAbsher: "ليس لديّ أبشر", checkNumber: "تحقق من الرقم",
+            verdictValid: "✓ الصيغة صحيحة — الرقم يجتاز اختبار رقم التحقق السعودي.",
+            verdictInvalid: "⚠ تحقق من الرقم — الرقم لا يجتاز اختبار رقم التحقق. أعد إدخاله كما هو مطبوع على بطاقتك تمامًا.",
+            typeResident: "يبدأ بالرقم 2 — رقم إقامة مقيم.",
+            typeCitizen: "يبدأ بالرقم 1 — رقم هوية وطنية سعودية.",
+            typeVisitor: "يبدأ بـ 3 أو 5 — رقم زائر وليس إقامة. إذا كان هذا رقم دخولك، استخدم تبويب «رقم الحدود» بدلًا من ذلك.",
+            typeHajj: "يبدأ بالرقم 6 — رقم حاج، وليس إقامة مقيم.",
+            typeEstablishment: "يبدأ بالرقم 7 — رقم منشأة (شركة)، وليس إقامة شخصية.",
+            typeUnknown: "تبدأ أرقام الإقامة والهوية الوطنية بـ 1 أو 2 — يرجى التحقق من الرقم الأول.",
+            stepsAbsherTitle: "تحقق من حالتك على أبشر:",
+            stepsAbsher: ["سجّل الدخول إلى أبشر أفراد (التطبيق أو absher.sa) — تتطلب هذه الخدمة هوية رقمية مسجّلة الدخول.", "افتح الخدمات الإلكترونية ← استعلامات العمالة ← الاستعلام العام عن صلاحية الإقامة.", "أدخل رقم الإقامة والرمز المرئي — يعرض أبشر ما إذا كانت الإقامة سارية أو منتهية وتاريخ انتهائها. كما تعرض الإقامة الرقمية في تطبيق أبشر / توكلنا تاريخ الانتهاء."],
+            stepsNoAbsherTitle: "تحقق عبر الموارد البشرية (بدون أبشر):",
+            stepsNoAbsher: ["افتح خدمة الاستعلام عن موظف وافد في الموارد البشرية (الزر أدناه) — بدون تسجيل دخول.", "أدخل رقم الإقامة أو رقم الحدود أو رقم الجواز، واختر الجنسية، واكتب رمز التحقق واضغط «استعلام».", "تظهر النتيجة صاحب العمل وحالة العمل («على رأس العمل» = نشطة؛ «متغيب عن العمل» = يوجد بلاغ هروب) ونطاق نطاقات صاحب العمل بجانب «تقييم المنشأة».", "لمعرفة تاريخ الانتهاء بدون أبشر، استخدم استعلام الأفراد في الموارد البشرية بدلًا من ذلك: رقم الإقامة أو الحدود + تاريخ الميلاد + رمز الصورة، ثم رمز تحقق يُرسل إلى جوالك السعودي المسجّل — ويمكنه عرض تاريخ الانتهاء. ويمكن لصاحب العمل أيضًا تأكيده عبر مقيم."],
+            btnAbsher: "افتح أبشر ↗", btnHrsd: "افتح موقع الوزارة ↗", btnMuqeem: "افتح مقيم ↗",
+            err10: "يرجى إدخال 10 أرقام بالضبط (أرقام فقط).",
+            borderLabel: "رقم الحدود (10 أرقام)", checkBorder: "ابحث عن رقم إقامتي",
+            borderTitle: "اعرف رقم إقامتك باستخدام رقم الحدود:",
+            borderSteps: ["افتح خدمة الاستعلام عن موظف وافد في الموارد البشرية (الزر أدناه).", "اختر «رقم الحدود»، وأدخل رقم الحدود المكوّن من 10 أرقام، واختر الجنسية، واكتب رمز التحقق واضغط «استعلام».", "إذا أصدر صاحب العمل إقامتك، سيظهر رقم الإقامة والحالة في النتيجة.", "إذا لم يظهر شيء، فهذا يعني أن الإقامة لم تُعالج بعد — تواصل مع صاحب العمل."],
+            borderFind: "فقدت رقم الحدود؟ اعثر عليه عبر خدمة أبشر العامة «الاستعلام عن رقم الحدود» باستخدام رقم التأشيرة وتاريخ إصدارها (لغير مواطني دول الخليج) — تنبيه: رقم التأشيرة ليس رقم الجواز.",
+            borderOk: "✓ الصيغة تبدو صحيحة — اتبع الخطوات التالية على بوابة الوزارة الرسمية.",
+            empLabel: "رقم إقامة الموظف (10 أرقام)", checkEmp: "تحقق من الموظف",
+            empTitle: "تحقق من إقامة الموظفين على مقيم:",
+            empSteps: ["سجّل الدخول إلى muqeem.sa بحساب المنشأة.", "افتح الاستعلام عن مقيم / موظف وأدخل رقم الإقامة.", "يعرض مقيم الحالة وتاريخ انتهاء الإقامة، ويتيح طباعة بيانات الإقامة."],
+            footer: "تتحقق هذه الأداة المجانية من صيغة الأرقام والتواريخ داخل متصفحك فقط. لا تتصل بقواعد بيانات حكومية ولا تخزّن بياناتك ولا ترسلها. حالة الإقامة الرسمية متاحة فقط على أبشر ومقيم وموقع وزارة الموارد البشرية — والأزرار أعلاه تفتح تلك البوابات الرسمية. موقع IqamaCheckSA دليل غير رسمي وغير تابع للحكومة السعودية."
+          }
+        };
+
+        /* ---- State ---- */
+        var lang = 'en';
+        var calendar = 'hijri';
+        var hasAbsher = true;
+        var lastExpiry = null, lastIqama = null, lastBorder = false, lastEmp = null;
+        var root = document.getElementById('iqsa-tool');
+        function $(id) { return document.getElementById(id); }
+        function t(key) { return T[lang][key]; }
+
+        function todayLocal() {
+          var n = new Date();
+          return new Date(n.getFullYear(), n.getMonth(), n.getDate());
+        }
+        function toUTCDate(local) { return new Date(Date.UTC(local.getFullYear(), local.getMonth(), local.getDate())); }
+        function fmtGreg(local) { return local.getDate() + ' ' + MONTHS.greg[lang][local.getMonth()] + ' ' + local.getFullYear(); }
+        function fmtHijri(h) { return h.d + ' ' + MONTHS.hijri[lang][h.m - 1] + ' ' + h.y + (lang === 'ar' ? ' هـ' : ' AH'); }
+
+        /* ---- Language ---- */
+        function applyLang() {
+          root.setAttribute('lang', lang);
+          root.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+          $('iqsa-lang-en').classList.toggle('iqsa-on', lang === 'en');
+          $('iqsa-lang-ar').classList.toggle('iqsa-on', lang === 'ar');
+          var nodes = root.querySelectorAll('[data-t]');
+          for (var i = 0; i < nodes.length; i++) {
+            var key = nodes[i].getAttribute('data-t');
+            if (T[lang][key]) nodes[i].textContent = T[lang][key];
+          }
+          buildMonths();
+          if (lastExpiry) renderExpiry();
+          if (lastIqama) renderIqama();
+          if (lastBorder) renderBorder();
+          if (lastEmp) renderEmp();
+          renderBand();
+        }
+        $('iqsa-lang-en').addEventListener('click', function () { lang = 'en'; applyLang(); });
+        $('iqsa-lang-ar').addEventListener('click', function () { lang = 'ar'; applyLang(); });
+
+        /* ---- Tabs ---- */
+        var tabBtns = root.querySelectorAll('.iqsa-tab');
+        for (var ti = 0; ti < tabBtns.length; ti++) {
+          tabBtns[ti].addEventListener('click', function () {
+            var idx = this.getAttribute('data-tab');
+            for (var j = 0; j < tabBtns.length; j++) tabBtns[j].setAttribute('aria-selected', tabBtns[j] === this ? 'true' : 'false');
+            for (var k = 0; k < 5; k++) $('iqsa-panel-' + k).classList.toggle('iqsa-show', String(k) === idx);
+          });
+        }
+
+        /* ---- Tab 5: Red / Green (Nitaqat) decoder ---- */
+        function renderBand() {
+          var sel = $('iqsa-band'); if (!sel) return;
+          var v = sel.value;
+          var badge = $('iqsa-band-badge'), text = $('iqsa-band-text');
+          if (v === 'red') { badge.textContent = t('bandRedBadge'); badge.className = 'iqsa-badge bad'; text.textContent = t('bandRedText'); }
+          else if (v === 'low') { badge.textContent = t('bandLowBadge'); badge.className = 'iqsa-badge warn'; text.textContent = t('bandLowText'); }
+          else { badge.textContent = t('bandOkBadge'); badge.className = 'iqsa-badge ok'; text.textContent = t('bandFullText'); }
+        }
+        var bandSel = $('iqsa-band');
+        if (bandSel) bandSel.addEventListener('change', renderBand);
+
+        /* ---- Tab 1: Expiry ---- */
+        function buildMonths() {
+          var sel = $('iqsa-month');
+          var prev = sel.value ? parseInt(sel.value, 10) : null;
+          var names = MONTHS[calendar][lang];
+          sel.innerHTML = '';
+          for (var m = 1; m <= 12; m++) {
+            var opt = document.createElement('option');
+            opt.value = m; opt.textContent = m + ' — ' + names[m - 1];
+            sel.appendChild(opt);
+          }
+          if (prev && prev >= 1 && prev <= 12) sel.value = prev;
+        }
+        function setCalendar(cal) {
+          calendar = cal;
+          $('iqsa-cal-hijri').classList.toggle('iqsa-on', cal === 'hijri');
+          $('iqsa-cal-greg').classList.toggle('iqsa-on', cal === 'greg');
+          buildMonths();
+        }
+        $('iqsa-cal-hijri').addEventListener('click', function () { setCalendar('hijri'); });
+        $('iqsa-cal-greg').addEventListener('click', function () { setCalendar('greg'); });
+
+        function showError(id, msg) {
+          var el = $(id);
+          if (msg) { el.textContent = msg; el.classList.add('iqsa-show'); }
+          else { el.textContent = ''; el.classList.remove('iqsa-show'); }
+        }
+
+        $('iqsa-check-expiry').addEventListener('click', function () {
+          showError('iqsa-expiry-error', null);
+          $('iqsa-expiry-result').classList.remove('iqsa-show');
+          lastExpiry = null;
+          var d = parseInt($('iqsa-day').value, 10);
+          var m = parseInt($('iqsa-month').value, 10);
+          var y = parseInt($('iqsa-year').value, 10);
+          if (!d || !m || !y) { showError('iqsa-expiry-error', t('errFields')); return; }
+          var expiryLocal, expiryHijri;
+          if (calendar === 'hijri') {
+            var utc = iqsaHijriToGreg(y, m, d);
+            if (!utc) { showError('iqsa-expiry-error', t('errHijri')); return; }
+            expiryLocal = new Date(utc.getUTCFullYear(), utc.getUTCMonth(), utc.getUTCDate());
+            expiryHijri = { y: y, m: m, d: d };
+          } else {
+            expiryLocal = new Date(y, m - 1, d);
+            if (expiryLocal.getFullYear() !== y || expiryLocal.getMonth() !== m - 1 || expiryLocal.getDate() !== d) {
+              showError('iqsa-expiry-error', t('errGreg')); return;
+            }
+            expiryHijri = iqsaGregToHijri(toUTCDate(expiryLocal));
+          }
+          var today = todayLocal();
+          var days = Math.round((expiryLocal.getTime() - today.getTime()) / 86400000);
+          var renewal = new Date(expiryLocal.getTime() - 90 * 86400000);
+          lastExpiry = {
+            days: days, expiryLocal: expiryLocal, expiryHijri: expiryHijri,
+            today: today, todayHijri: iqsaGregToHijri(toUTCDate(today)), renewal: renewal
+          };
+          renderExpiry();
+        });
+
+        function renderExpiry() {
+          var r = lastExpiry;
+          var badge = $('iqsa-badge');
+          var status, cls, guide;
+          if (r.days < 0) { status = t('statusExpired'); cls = 'bad'; guide = t('guideExpired'); }
+          else if (r.days <= 3) { status = t('statusCritical'); cls = 'bad'; guide = t('guideCritical'); }
+          else if (r.days <= 30) { status = t('statusRenewNow'); cls = 'warn'; guide = t('guideRenewNow'); }
+          else if (r.days <= 90) { status = t('statusWindow'); cls = 'warn'; guide = t('guideWindow'); }
+          else { status = t('statusValid'); cls = 'ok'; guide = t('guideValid'); }
+          badge.textContent = status;
+          badge.className = 'iqsa-badge ' + cls;
+          $('iqsa-days').textContent = Math.abs(r.days);
+          $('iqsa-days-label').textContent = r.days < 0 ? t('daysAgo') : t('daysLeft');
+          $('iqsa-exp-g').textContent = fmtGreg(r.expiryLocal);
+          $('iqsa-exp-h').textContent = fmtHijri(r.expiryHijri);
+          $('iqsa-today-g').textContent = fmtGreg(r.today);
+          $('iqsa-today-h').textContent = fmtHijri(r.todayHijri);
+          $('iqsa-renewal').textContent = fmtGreg(r.renewal);
+          $('iqsa-guide').textContent = guide;
+          $('iqsa-expiry-result').classList.add('iqsa-show');
+        }
+
+        /* ---- Shared number validation ---- */
+        function cleanNum(v) {
+          return (v || '')
+            .replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); })
+            .replace(/[۰-۹]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); })
+            .replace(/[\s-]/g, '');
+        }
+        function verdictFor(num) {
+          var ok = iqsaChecksumValid(num) && (num[0] === '1' || num[0] === '2');
+          var typeKey;
+          if (num[0] === '2') typeKey = 'typeResident';
+          else if (num[0] === '1') typeKey = 'typeCitizen';
+          else if (num[0] === '3' || num[0] === '5') typeKey = 'typeVisitor';
+          else if (num[0] === '6') typeKey = 'typeHajj';
+          else if (num[0] === '7') typeKey = 'typeEstablishment';
+          else typeKey = 'typeUnknown';
+          return { ok: ok, typeKey: typeKey };
+        }
+        function fillSteps(olId, arr) {
+          var ol = $(olId); ol.innerHTML = '';
+          for (var i = 0; i < arr.length; i++) {
+            var li = document.createElement('li'); li.textContent = arr[i]; ol.appendChild(li);
+          }
+        }
+
+        /* ---- Tab 2: Iqama Number ---- */
+        function setAbsher(v) {
+          hasAbsher = v;
+          $('iqsa-absher-yes').classList.toggle('iqsa-on', v);
+          $('iqsa-absher-no').classList.toggle('iqsa-on', !v);
+          if (lastIqama) renderIqama();
+        }
+        $('iqsa-absher-yes').addEventListener('click', function () { setAbsher(true); });
+        $('iqsa-absher-no').addEventListener('click', function () { setAbsher(false); });
+
+        $('iqsa-check-iqama').addEventListener('click', function () {
+          showError('iqsa-iqama-error', null);
+          $('iqsa-iqama-result').classList.remove('iqsa-show');
+          lastIqama = null;
+          var num = cleanNum($('iqsa-iqama').value);
+          if (!/^\d{10}$/.test(num)) { showError('iqsa-iqama-error', t('err10')); return; }
+          lastIqama = { num: num };
+          renderIqama();
+        });
+        function renderIqama() {
+          var v = verdictFor(lastIqama.num);
+          $('iqsa-iqama-verdict').textContent = v.ok ? t('verdictValid') : t('verdictInvalid');
+          $('iqsa-iqama-type').textContent = t(v.typeKey);
+          var portal = $('iqsa-iqama-portal');
+          if (hasAbsher) {
+            $('iqsa-iqama-steps-title').textContent = t('stepsAbsherTitle');
+            fillSteps('iqsa-iqama-steps', T[lang].stepsAbsher);
+            portal.href = 'https://www.absher.sa'; portal.textContent = t('btnAbsher');
+          } else {
+            $('iqsa-iqama-steps-title').textContent = t('stepsNoAbsherTitle');
+            fillSteps('iqsa-iqama-steps', T[lang].stepsNoAbsher);
+            portal.href = 'https://es.hrsd.gov.sa/Services/Inquiry/NonSaudiEmpInquiry.aspx'; portal.textContent = t('btnHrsd');
+          }
+          $('iqsa-iqama-result').classList.add('iqsa-show');
+        }
+
+        /* ---- Tab 3: Border ---- */
+        $('iqsa-check-border').addEventListener('click', function () {
+          showError('iqsa-border-error', null);
+          $('iqsa-border-result').classList.remove('iqsa-show');
+          lastBorder = false;
+          var num = cleanNum($('iqsa-border').value);
+          if (!/^\d{10}$/.test(num)) { showError('iqsa-border-error', t('err10')); return; }
+          lastBorder = true;
+          renderBorder();
+        });
+        function renderBorder() {
+          $('iqsa-border-verdict').textContent = t('borderOk');
+          fillSteps('iqsa-border-steps', T[lang].borderSteps);
+          $('iqsa-border-result').classList.add('iqsa-show');
+        }
+
+        /* ---- Tab 4: Employer ---- */
+        $('iqsa-check-emp').addEventListener('click', function () {
+          showError('iqsa-emp-error', null);
+          $('iqsa-emp-result').classList.remove('iqsa-show');
+          lastEmp = null;
+          var num = cleanNum($('iqsa-emp').value);
+          if (!/^\d{10}$/.test(num)) { showError('iqsa-emp-error', t('err10')); return; }
+          lastEmp = { num: num };
+          renderEmp();
+        });
+        function renderEmp() {
+          var v = verdictFor(lastEmp.num);
+          $('iqsa-emp-verdict').textContent = v.ok ? t('verdictValid') : t('verdictInvalid');
+          $('iqsa-emp-type').textContent = t(v.typeKey);
+          fillSteps('iqsa-emp-steps', T[lang].empSteps);
+          $('iqsa-emp-result').classList.add('iqsa-show');
+        }
+
+        /* ---- Init: prefill expiry inputs with today's Hijri date ---- */
+        (function init() {
+          var th = iqsaGregToHijri(toUTCDate(todayLocal()));
+          buildMonths();
+          $('iqsa-day').value = th.d;
+          $('iqsa-month').value = th.m;
+          $('iqsa-year').value = th.y;
+          renderBand();
+        })();
+      })();
+      </script>
+      <!-- IQSA TOOL END -->
+
+      <h2>Which Iqama Check Do You Need?</h2>
+      <p>There are five different iqama checks, and each one answers a different question. Pick the one that matches your situation — the tool above handles the date maths and number checks, and the official portals below hold the live government record.</p>
+      <nav class="quick-nav" aria-label="Iqama check types">
+        <a href="#check-expiry">Expiry date</a>
+        <a href="#check-without-absher">Without Absher</a>
+        <a href="#check-border">By border number</a>
+        <a href="#check-red-green">Red / Green status</a>
+        <a href="#check-muqeen">Employers — Muqeem</a>
+      </nav>
+
+      <div class="content-card" id="check-expiry">
+        <h3>Check Iqama Expiry Date</h3>
+        <p>Your iqama expiry date is printed on the iqama card in <strong>Hijri (Umm al-Qura)</strong> — not Gregorian — which is why the date often looks unfamiliar. The fastest official check is <a href="https://www.absher.sa" target="_blank" rel="noopener">Absher</a>: log in to Absher Individuals (this service requires a logged-in digital ID), open E-Services → Employee Inquiries → <strong>Public Query Resident ID Expiry</strong>, and enter your iqama number with the visual code. Your Digital Iqama in the Absher or Tawakkalna app also shows the expiry date.</p>
+        <p>If you already have the card in hand, use the <strong>Expiry Checker</strong> tab above: enter the printed Hijri date and the tool converts it to Gregorian, counts the exact days remaining, and tells you whether you are still valid, inside the 90-day preparation period, or already expired.</p>
+      </div>
+
+      <div class="content-card" id="check-without-absher">
+        <h3>Check Iqama Without Absher</h3>
+        <p>No Absher account? HRSD runs two different inquiries. The <a href="https://es.hrsd.gov.sa/Services/Inquiry/NonSaudiEmpInquiry.aspx" target="_blank" rel="noopener">Non-Saudi Employee Inquiry</a> needs no login: search by iqama number (رقم الإقامة), border number (رقم الحدود) or passport number (رقم الجواز), choose your nationality (الجنسية), enter the verification code (رمز التحقق) and press استعلام. It shows your employer, your labor status — including whether a huroob (absent-from-work) report exists — and your employer's Nitaqat band next to تقييم المنشأة (establishment evaluation).</p>
+        <p>The separate HRSD individual inquiry <em>can</em> show your expiry date without Absher: it asks for your iqama or border number, your date of birth and an image code, then sends an OTP to your registered Saudi mobile. Your employer can also confirm the exact Hijri expiry through Muqeem — and the <strong>Iqama Number</strong> tab above (choose “No Absher”) walks you through both routes.</p>
+      </div>
+
+      <div class="content-card" id="check-border">
+        <h3>Check Iqama Number by Border Number</h3>
+        <p>Your border number is the 10-digit number stamped in your passport (or on your entry slip) when you first entered Saudi Arabia. It is your temporary ID until your iqama is issued. Once your employer processes your residency, an iqama number is created and linked to that border number.</p>
+        <p>To find it, run the <a href="https://es.hrsd.gov.sa/Services/Inquiry/NonSaudiEmpInquiry.aspx" target="_blank" rel="noopener">HRSD Non-Saudi Employee Inquiry</a> and choose رقم الحدود (Border Number) as the ID type. If your iqama has been issued, the result shows your iqama number and status. If nothing appears, your residency has not been processed yet — contact your employer. The <strong>Border → Iqama</strong> tab above walks you through it.</p>
+        <p>Lost your border number itself? Absher's public <strong>Query Border Number</strong> service retrieves it for Non-GCC citizens using your visa number and visa issue date — note that the visa number is not your passport number.</p>
+      </div>
+
+      <div class="content-card" id="check-red-green">
+        <h3>Check Iqama Red / Green Status</h3>
+        <p>When workers say their iqama is “red” or “green”, they usually mean their <strong>employer's Nitaqat band</strong> — the Saudization rating the Ministry of Human Resources gives every private company. There are five bands today: <strong>Platinum, High Green, Medium Green, Low Green and Red</strong> (the old Yellow band was removed in 2019). The colour belongs to the company, not to you — but it decides what can be done with your iqama.</p>
+        <p>You can check the band free, with no Absher account, on the <a href="https://es.hrsd.gov.sa/Services/Inquiry/NonSaudiEmpInquiry.aspx" target="_blank" rel="noopener">HRSD Non-Saudi Employee Inquiry</a>: enter your iqama, border or passport number, choose your nationality, type the verification code, and read the band next to <em>تقييم المنشأة</em> (establishment evaluation). Use the Red / Green tab in the tool above to decode the result.</p>
+        <ul class="rules">
+          <li><strong>Platinum / High Green / Medium Green:</strong> full services — new visas, profession changes, work-permit renewals and transfers are open.</li>
+          <li><strong>Low Green:</strong> work-permit renewals continue, so iqamas can still be renewed; new visas and profession changes are suspended.</li>
+          <li><strong>Red:</strong> the company cannot issue or renew work permits, and visas, profession changes and transfers are suspended — the usual reason a renewal stalls. Only the employer can fix the band; ask HR in writing and check your transfer options on Qiwa.</li>
+        </ul>
+        <p>Do not confuse this with your iqama's own validity: some apps colour a valid iqama green and an expired one red. Your employer's band can be green while your iqama is about to expire, and the other way round — check your expiry date in the tool above and confirm it on Absher.</p>
+      </div>
+
+      <div class="content-card" id="check-muqeen">
+        <h3>Employers: Check Staff Iqama on Muqeem</h3>
+        <p>Employers and HR teams check staff iqama status through their company <a href="https://muqeem.sa" target="_blank" rel="noopener">Muqeem</a> account: log in, open the resident/employee inquiry, and enter the employee's iqama number. Muqeem shows the iqama status and expiry date and lets you print the iqama details for your records.</p>
+        <p>Keep every employee's CHI health insurance valid — an iqama cannot be issued or renewed without active insurance, and a lapsed policy will block the renewal even inside the preparation period. Use the <strong>Employer (Muqeem)</strong> tab above to validate an employee's number format before you search.</p>
+        <p>Do not confuse Muqeem's services: <strong>Muqeem Visa Validity</strong> (vv.muqeem.sa) checks exit/re-entry and other <em>visas</em>, not iqama expiry — for iqama status and expiry, use the resident inquiry in your Muqeem account.</p>
+      </div>
+
+      <h2>Iqama Validity &amp; Renewal Rules</h2>
+      <ul class="rules">
+        <li><strong>Start preparing early:</strong> widely reported guidance is to start preparing about <strong>90 days before</strong> the Hijri expiry date — treat that as a preparation date, not an official opening date. The published deadline that matters is Jawazat's: <strong>renew at least 3 days before expiry</strong>. The only officially published renewal window is the work permit's — it can be renewed once 180 days or less remain (Qiwa work-permit guide).</li>
+        <li><strong>Renewal order:</strong> the work permit is renewed first on Qiwa, then the iqama itself on Absher Business / Muqeem. Under Labour Law Article 40, the employer pays the iqama and work-permit fees — and any late fines caused by the employer.</li>
+        <li><strong>Health insurance is mandatory:</strong> valid CHI (Council of Health Insurance) coverage must be active for the iqama to be issued or renewed (Cooperative Health Insurance Law, Article 3). If the insurance has lapsed, the renewal will be blocked until it is restored.</li>
+        <li><strong>Other renewal blockers:</strong> an expired passport and unpaid traffic fines can also block renewal — clear both before the expiry date.</li>
+        <li><strong>Late renewal fines:</strong> SAR 500 the first time and SAR 1,000 the second time, with deportation on a third delay (Jawazat statement via SPA, February 2020 — no later official amounts found, so confirm the current figure on Absher or Muqeem before you pay).</li>
+        <li><strong>Bank accounts freeze:</strong> 90 days after iqama expiry, banks must freeze the account holder's accounts and transactions, with at least 30 days' warning beforehand (SAMA Rulebook 3.1.2, circular of 25 September 2025).</li>
+        <li><strong>Expiry is Hijri:</strong> the date on the card follows the Umm al-Qura calendar, so your Gregorian “anniversary” shifts by roughly 11 days each year. Always count from the printed Hijri date.</li>
+        <li><strong>Who renews:</strong> for employees, renewal is the employer's responsibility and is completed through Muqeem/Qiwa and Absher-linked services — an individual worker cannot renew a work iqama alone.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+
+      <details class="faq-item">
+        <summary>How do I check my iqama expiry date?</summary>
+        <div class="faq-body"><p>Log in to <a href="https://www.absher.sa" target="_blank" rel="noopener">Absher</a> (app or absher.sa), open E-Services, then Employee Inquiries, then Public Query Resident ID Expiry, and enter your iqama number with the visual code. Absher shows whether the iqama is active or expired and its expiry date. The expiry date printed on the iqama card is in Hijri (Umm al-Qura); the free tool on this page converts it to Gregorian and counts the days remaining.</p></div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Can I check my iqama status without Absher?</summary>
+        <div class="faq-body"><p>Yes. The <a href="https://es.hrsd.gov.sa/Services/Inquiry/NonSaudiEmpInquiry.aspx" target="_blank" rel="noopener">HRSD Non-Saudi Employee Inquiry</a> shows your employer, work status (including any absent-from-work/huroob report) and your employer's Nitaqat band with no login. The HRSD individual inquiry can show your expiry date using your iqama or border number, date of birth and an OTP sent to your registered Saudi mobile. Your employer can also confirm expiry through <a href="https://muqeem.sa" target="_blank" rel="noopener">Muqeem</a>.</p></div>
+      </details>
+
+      <details class="faq-item">
+        <summary>How do I find my iqama number from my border number?</summary>
+        <div class="faq-body"><p>Use the <a href="https://es.hrsd.gov.sa/Services/Inquiry/NonSaudiEmpInquiry.aspx" target="_blank" rel="noopener">HRSD inquiry</a> with your 10-digit border number. If your employer has issued your iqama, your iqama number and status appear. If nothing appears, your residency has not been processed yet — contact your employer. You can find a lost border number through Absher's public Query Border Number service using your visa number and visa issue date.</p></div>
+      </details>
+
+      <details class="faq-item">
+        <summary>What does iqama red or green status mean?</summary>
+        <div class="faq-body"><p>Red and green usually describe your employer's Nitaqat (Saudization) band, not your iqama card. Platinum and the green bands allow work-permit renewals; Low Green suspends new visas and profession changes; Red suspends work-permit issuance and renewal, visas, profession changes and transfers. Check the band free on the HRSD Non-Saudi Employee Inquiry, next to the establishment evaluation field.</p></div>
+      </details>
+
+      <details class="faq-item">
+        <summary>What does "Absent from Work" mean?</summary>
+        <div class="faq-body"><p>It means your employer has filed a huroob (absent-from-work) report against you. Check the details on HRSD and Absher, and resolve it with your employer or through the official labour channels as soon as possible, because it blocks iqama services.</p></div>
+      </details>
+
+      <details class="faq-item">
+        <summary>How early can an iqama be renewed?</summary>
+        <div class="faq-body"><p>Start preparing about 90 days before the Hijri expiry date and renew well before the deadline: Jawazat asks residents to renew at least three days before expiry. Valid CHI health insurance covering the new period is required before renewal, and the work permit is renewed first on Qiwa. Late renewal is fined SAR 500 the first time and SAR 1,000 the second time (Jawazat, February 2020) — confirm the current amount on <a href="https://www.absher.sa" target="_blank" rel="noopener">Absher</a> or <a href="https://muqeem.sa" target="_blank" rel="noopener">Muqeem</a>.</p></div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Is IqamaCheckSA an official website?</summary>
+        <div class="faq-body"><p>No. IqamaCheckSA is an unofficial guide and is not affiliated with the Saudi government. This tool checks number format and dates in your browser and does not connect to government databases. Official iqama status is available only on <a href="https://www.absher.sa" target="_blank" rel="noopener">Absher</a>, <a href="https://muqeem.sa" target="_blank" rel="noopener">Muqeem</a> and <a href="https://www.hrsd.gov.sa" target="_blank" rel="noopener">HRSD</a>.</p></div>
+      </details>
+
+      <p class="disclaimer"><strong>Disclaimer:</strong> IqamaCheckSA is an unofficial guide and is not affiliated with the Government of Saudi Arabia, Absher, Muqeem or HRSD. This page checks number formats and converts dates in your browser only; official iqama status, expiry and validity can be confirmed only on Absher (absher.sa), Muqeem (muqeem.sa) and HRSD (hrsd.gov.sa). Rules and fines can change — always verify on the official portal before acting.</p>
+    </main>
+  </body>
+</html>
